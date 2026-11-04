@@ -420,10 +420,19 @@ strip %}
           </g>
 
           <!-- Creativity: hand-drawn scribble doodles that draw
-                   themselves in around each C. -->
+                   themselves in inside each C.
+
+                   Each transform maps the art's own bounding box onto its C's
+                   bounding box: translate to the C's centre, scale art->C, then
+                   translate back by the art's centre. The numbers come from
+                   getBBox() on the source paths (scribble-1: 434.945x531.258
+                   centred 217.471,265.629 - scribble-3: 394.374x490.494 centred
+                   197.188,245.247) against each C (586.391x687, centred
+                   293.196,343.5 and 873.196,343.5). Recompute all six if either
+                   the C geometry or a scribble source changes. -->
           <g
             class="cc-scribble-group cc-scribble-group-left"
-            transform="translate(140 260) scale(1) translate(-197.188 -245.247)"
+            transform="translate(293.196 343.5) scale(1.3482 1.2932) translate(-217.471 -265.629)"
           >
             <use
               href="#scribbleLeftPath"
@@ -433,7 +442,7 @@ strip %}
           </g>
           <g
             class="cc-scribble-group cc-scribble-group-right"
-            transform="translate(730.019 260.069) scale(1) translate(-213.866 -248.598)"
+            transform="translate(873.196 343.5) scale(1.4869 1.4006) translate(-197.188 -245.247)"
           >
             <use
               href="#scribbleRightPath"
@@ -444,11 +453,11 @@ strip %}
           <!-- Conversations Pacmen -->
           <path
             class="cc-pacman cc-pacman-left"
-            d="M 388.789 76.173 A 260.069 260.069 0 1 0 388.789 443.966 L 204.892 260.069 Z"
+            d="M 586.391 100.609 A 343.5 343.5 0 1 0 586.391 586.391 L 343.5 343.5 Z"
           />
           <path
             class="cc-pacman cc-pacman-right"
-            d="M 934.830 76.173 A 260.069 260.069 0 1 0 934.830 443.966 L 750.933 260.069 Z"
+            d="M 1166.391 100.609 A 343.5 343.5 0 1 0 1166.391 586.391 L 923.5 343.5 Z"
           />
         </svg>
         <!-- Curiosity Question Marks -->
@@ -520,7 +529,6 @@ strip %}
       />
     </svg>
 
-    <p class="stage-copy" id="stageCopy" aria-live="polite"></p>
 
     <div class="cc-text">
       <div class="cc-text-top">FEST</div>

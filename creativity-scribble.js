@@ -33,16 +33,27 @@
 
 (function () {
   const DRAW_DURATION = 4; // seconds for the doodle to fully draw in
-  const REVEAL_STROKE_WIDTH = 20; // tuned so the fully-revealed mask matches the source art with no gaps
+  // Tuned against the current art (scribble-1 / scribble-3) by sweeping widths
+  // and comparing ink coverage at full reveal to the unmasked path: 14 reaches
+  // 99.9%/98.9% of it. Wider only buys a fraction of a percent while bridging
+  // further across neighbouring loops, which reveals ink ahead of the pen.
+  const REVEAL_STROKE_WIDTH = 14;
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const ALIVE_CLASS = 'cc-scribble-alive';
   const SOURCES = {
-    left: { url: 'assets/animation/scribble-4.svg', pathId: 'scribbleLeftPath', mainId: 'scribbleLeftMainPath', revealClass: 'cc-scribble-reveal-left', fillClass: 'cc-scribble-left' },
+    left: { url: 'assets/animation/scribble-1.svg', pathId: 'scribbleLeftPath', mainId: 'scribbleLeftMainPath', revealClass: 'cc-scribble-reveal-left', fillClass: 'cc-scribble-left' },
     right: { url: 'assets/animation/scribble-3.svg', pathId: 'scribbleRightPath', mainId: 'scribbleRightMainPath', revealClass: 'cc-scribble-reveal-right', fillClass: 'cc-scribble-right' },
   };
 
-  // cubic-bezier(0.45, 0, 0.4, 1), solved per-frame via Newton-Raphson.
+  // Near-linear, solved per-frame via Newton-Raphson. A hand scribbling moves
+  // at a roughly steady speed, so the pen's position along the path should too:
+  // the ink then accumulates fast through the dense coils and slow across the
+  // sparse runs all on its own, which is the hand-drawn cadence. An eased curve
+  // overrides that — the previous cubic-bezier(0.45, 0, 0.4, 1) put its second
+  // control point at y=1, so the pen reached the end of the path by ~40% of the
+  // duration and the last 2.5s drew almost nothing. The gentle ends here only
+  // soften the start and stop.
   function makeCubicBezier(x1, y1, x2, y2) {
     function a(a1, a2) { return 1 - 3 * a2 + 3 * a1; }
     function b(a1, a2) { return 3 * a2 - 6 * a1; }
@@ -64,7 +75,9 @@
       return calcBezier(getTForX(x), y1, y2);
     };
   }
-  const drawEase = makeCubicBezier(0.45, 0, 0.4, 1);
+  const drawEase = makeCubicBezier(0.3, 0.15, 0.7, 0.85);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let monogramWrap;
   const sides = [];
@@ -138,7 +151,24 @@
     side.rafId = requestAnimationFrame(tick);
   }
 
+  // Reduced motion: no pen trace and no idle wobble — just the finished
+  // doodle, revealed at once. The mask stays in place (it's what gives the
+  // ink its shape); only its offset jumps straight to fully open.
+  function showFinished(side) {
+    if (!side) return;
+    if (side.rafId != null) {
+      cancelAnimationFrame(side.rafId);
+      side.rafId = null;
+    }
+    side.fill.classList.remove(ALIVE_CLASS);
+    side.reveal.setAttribute('stroke-dashoffset', '0');
+  }
+
   function playDrawIn() {
+    if (reduceMotion.matches) {
+      sides.forEach(showFinished);
+      return;
+    }
     const startTime = performance.now();
     sides.forEach(function (side) {
       resetSide(side);

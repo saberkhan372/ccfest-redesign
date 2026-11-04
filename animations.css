@@ -155,6 +155,14 @@
 /* ── Reduced motion: disable everything ───────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
+  /* The scribble's idle wobble is a continuously animated SVG filter, so
+     it has to be switched off here too — creativity-scribble.js skips the
+     draw-in under reduced motion and never adds .cc-scribble-alive, but this
+     also covers a scribble left mid-wobble when the setting changes. */
+  .cc-scribble-alive {
+    filter: none;
+  }
+
   .anim-nav,
   .anim-hero-title,
   .anim-hero-rule,
@@ -193,6 +201,12 @@
   min-height: 480px;
   overflow: hidden;
   background: var(--surface);
+  /* Makes this the stacking context the whole canvas paints inside, so
+     .cc-text's negative z-index below drops it behind the artwork rather
+     than escaping up the tree and hiding behind the section background.
+     position:relative alone does not do this — z-index has to be non-auto,
+     and isolate gets that without inventing a stack level. */
+  isolation: isolate;
 }
 
 /* ---------- mode buttons ---------- */
@@ -368,7 +382,13 @@
     line-height: 0.75;
     white-space: nowrap;
     color: var(--cc-wash);
-    z-index: 0;
+    /* Behind everything. 0 is not far enough back: a positioned element at
+       z-index 0 still paints over non-positioned block content, which is how
+       this lettering ended up covering Change's and Connection's p5 canvases
+       (.fx-layer, position:absolute with z-index:auto) and Creative Commons's
+       tiled background (painted by .anim-stage-main, which is static). A
+       negative level puts it under all three, and under .monogram-wrap. */
+    z-index: -1;
     pointer-events: none;
 }
 
@@ -689,11 +709,11 @@
 }
 
 .cc-pacman-left {
-    transform-origin: 204.892px 260.069px;
+    transform-origin: 343.5px 343.5px;
 }
 
 .cc-pacman-right {
-    transform-origin: 750.933px 260.069px;
+    transform-origin: 923.5px 343.5px;
 }
 
 [data-mode="conversations"] .cc-pacman {
@@ -720,8 +740,8 @@
 [data-mode="conversations"] .cc-text-right {color: var(--cc-neutral); mix-blend-mode: difference;}
 
 @keyframes pacmanChompRight {
-    0%, 100% { d: path("M 934.830 76.173 A 260.069 260.069 0 1 0 934.830 443.966 L 750.933 260.069 Z"); }
-    50%      { d: path("M 1011.002 260.069 A 260.069 260.069 0 1 0 490.864 260.069 A 260.069 260.069 0 1 0 1011.002 260.069 L 750.933 260.069 Z"); }
+    0%, 100% { d: path("M 1166.391 100.609 A 343.5 343.5 0 1 0 1166.391 586.391 L 923.5 343.5 Z"); }
+    50%      { d: path("M 1267 343.5 A 343.5 343.5 0 1 0 580 343.5 A 343.5 343.5 0 1 0 1267 343.5 L 923.5 343.5 Z"); }
 }
 
 /* =====================================================================
@@ -855,11 +875,11 @@
 }
 
 #monogramWrap[data-mode="curiosity"]:hover .cc-path-left {
-    transform: translateX(-16%) translateY(-16%) rotate(135deg);
+    transform: translateX(-16%) translateY(-24%) rotate(135deg);
 }
 
 #monogramWrap[data-mode="curiosity"]:hover .cc-path-right {
-    transform: translateX(16%) translateY(-16%) rotate(135deg);
+    transform: translateX(16%) translateY(-24%) rotate(135deg);
 }
 
 .curiosity-dot {
@@ -868,7 +888,7 @@
     /* 20.12% = the cc-path's inner (hole) circle diameter as a % of the
        monogram's width — matches the C's own inner radius exactly, so
        the dot scales with the glyph instead of the viewport. */
-    width: 17.4957%;
+    width: 20.12%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--ink);
