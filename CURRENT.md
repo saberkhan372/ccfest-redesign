@@ -1,5 +1,61 @@
 # Current state — October 7, 2026
 
+## October 29, 2026 — Office Hours page
+
+Saber approved committing and pushing to `main`; the Pages run and live check follow the push. Codex started `/events/office-hours/` in this worktree; Claude Code finished and verified it. The page has a Join Zoom button, an Add to Google Calendar link and an Apple/Outlook `.ics` file. Both calendar options add a monthly series: last Saturday, 9–11 a.m. America/Los_Angeles, starting October 31, 2026. The Zoom link and first date match Saber's own "CC Fest Office Hours" Google Calendar event. The Events card is an `office-hours` entry in `_data/camps.yml`, rendered by the shared include, so Pages CMS can edit, reorder or remove it.
+
+VERIFIED: the `.ics` has CRLF line endings and no line over 75 octets. Its VTIMEZONE matches the tz database for 2026–2030. An independent parser (`recurring-ical-events`) expands all fifteen occurrences through December 2027 to 9–11 a.m. Pacific on the last Saturday, across both DST changes (16:00 UTC in summer, 17:00 UTC in winter). The Google link's start, end, zone, rule, title and Zoom link match the `.ics`. Baseline (`ac2f2b3`) and changed builds both pass every `scripts/build.rb` step, run by hand on Ruby 3.4. The built output differs only in the Events page (the new card) and the new folder, and Jekyll copies the `.ics` byte for byte. `verify-publish.cjs` passes on both at 320/390/768/1440, including the new page. `VERIFY_INTERACTIONS_ONLY=1 verify.cjs` passes. Desktop and phone screenshots were inspected, and the Events card click-through works. `git diff --check` is clean.
+
+NOT VERIFIED: importing the `.ics` into Apple Calendar or Outlook, and saving from Google Calendar's form (both need Saber's accounts). Whether the Zoom meeting asks for a passcode is unknown; the link has none, as in Saber's calendar. The series includes December 26, 2026 and December 25, 2027. Saved calendar copies won't update, so a skipped month needs a note on the page.
+
+Next: change the time or skip a month by editing all four places listed in GOTCHAS.
+
+
+## October 21, 2026 — first scheduled Notion recap sync
+
+VERIFIED locally: the hourly automation fetched all twenty allowlisted Notion sources. Only the event hub changed (native edit time `2026-10-21T15:28:30.753Z`): the opening event count/explanation, introductory wording, collage description in the snapshot and additional thanks to Francisca. The public prose is imported verbatim, including its current grammar and spacing. The nineteen session records, replay/material links, frozen program and media files are unchanged. The shared cover retains its existing generic alt text; the more specific edited description is preserved in the source snapshot. Person linking now generates 274 mentions.
+
+Fresh source validation, complete static build, twenty-one archive route/media/link checks, publication Chromium checks for all twenty-nine pages at 320/390/768/1440, legacy redirects and no-JavaScript content, and git diff --check passed. A second fetch confirmed the hub content and timestamp are stable; origin/main has no concurrent changes. Only the snapshot, generated hub, import manifest and this handoff are included. Publication is authorized by the recurring sync request; deployment and live verification follow the push and are recorded in the local sync receipt. No pipeline, layout or designer-owned changes. Manual session wrap used because session-wrap is unavailable.
+
+Next: continue the hourly source checks; notify only after publication or a new actionable failure. Cross-browser and screen-reader checks remain unverified.
+
+
+## October 21, 2026 — link people throughout the event archive
+
+VERIFIED locally. At Saber's request, the archive now links 273 person mentions across all twenty-one pages, including the prose, captions, quote attributions, presenter headings and program bios. A reviewed directory covers forty-three people, including all twenty-two presenters and other referenced artists, educators and contributors. Personal sites are preferred; identified institutional, gallery or professional profiles fill the gaps. Ambiguous Dan/Daniel aliases are scoped to reviewed pages.
+
+The standard build adds static links after Jekyll and verifies unchanged text and existing anchors; the frozen program and Notion prose snapshots remain intact. A second linking pass adds zero links. Archive verification now requires person links on every page and the correct URL on all twenty-two profile headings. The publication browser suite checks all twenty-nine pages at 320/390/768/1440, redirects and no-JavaScript content; desktop/mobile session screenshots were inspected. Source validation, full build, archive route/media checks and diff checks pass. No designer-owned files or styling changed.
+
+External destinations were checked against the public program, reviewed resource links and public identity sources; automated HTTP checks were also run. LinkedIn can serve a login/challenge page. Vera Molnár uses ZKM's collection profile because her personal site's HTTPS certificate mismatches its hostname. Cross-browser and screen-reader checks remain unverified. Publication follows the existing explicit commit/push/main authorization; the Pages run and live revision are checked after the push and reported in the conversation/local handoff. Manual session wrap used because the session-wrap skill is unavailable.
+
+Next: maintain names, aliases and evidence in `_data/recap_people.json` as recap content changes; always use `scripts/build.rb` so the static linking step runs.
+
+
+## October 20, 2026 — October 17 archive publication
+
+VERIFIED locally; publication explicitly authorized by Saber after the plan and preview review. This entry supersedes the local-preview-only boundary below. The permanent event home is `/events/october-17-2026/`, with nineteen individual recaps and an original `program/`. Events, home and History now point to the archive and no longer advertise October 17 registration. Register is a fragment-aware browser redirect with a visible no-JavaScript fallback and archive canonical; archived registration and planning controls are retired. Visible Java remains upcoming.
+
+The public program is frozen in `_data/recap_program.json`, preserving nineteen sessions and twenty-two presenter profiles independently of future CMS event edits. Existing descriptions, portraits, bios, resource links, credits and speaker IDs are retained. Notion's reader-facing snapshot supplies the recap prose; internal evidence is excluded. Only the specifically authorized session/permission/material-link columns of the supplied feedback sheet were read. Four presenter-shared resource destinations were checked and linked from the program; no feedback text was read or imported.
+
+Fresh verification after the final implementation: source validation and static build; twenty-one archive routes, local links/anchors, all nineteen story/replay links, twenty-two profiles and ten media hashes; rendered omission/duplicate/title rejection; pending-session rendering fixtures; thirteen CMS tests (58 assertions); publication browser suite across all twenty-nine pages at 320/390/768/1440; legacy Register fragment redirects and no-JavaScript program; additional homepage keyboard/motion/offscreen and schedule time-zone checks through `VERIFY_INTERACTIONS_ONLY=1 scripts/verify.cjs`. Desktop/mobile archive, program, session and Events screenshots inspected; syntax and diff checks passed. The repeated full screenshot suite was stopped after 320/390px; all widths were separately completed by the publication suite. Designer-owned files remain identical.
+
+Implementation work is isolated under `zoom_exporter/recap-site-preview`, based on origin/main `063f8d8`, preserving the original checkout's unrelated changes. Publishing uses the existing checked Pages workflow on main. The deployment run and live revision are verified after pushing and reported in the chat and the original checkout's local handoff. No DNS or hosting changes. Guide, source/media/redirect manifests: `docs/recaps/`.
+
+Limits: selected quotes were checked against transcripts and independent audio transcriptions, not human listening or a full viewing of all recordings. Saber approved publication of the reviewed images; this does not assert independent rights clearance. Cross-browser, screen-reader and complete supporting-resource checks remain unverified. The unavailable session-wrap skill is replaced by this manual handoff.
+
+
+## October 20, 2026 — linked recaps and branded local preview
+
+VERIFIED for the local preview phase. Saber authorized updating the Notion story and preparing the website presentation. The event recap now connects all nineteen sessions through four thematic questions, with opening and closing keynotes as bookends, while preserving the images, chronological index and editorial-notes child page. The Notion notes distinguish editorial connections from sourced spoken callbacks.
+
+This detached worktree at `zoom_exporter/recap-site-preview` starts from saved origin/main `063f8d8`; the main checkout's existing work remains intact. It adds a clean Notion snapshot, an offline importer, twenty static pages, five images in two derivative sizes, a shared recap layout, scoped host CSS and a Recap navigation link. Existing Jekyll/Pages CMS and designer-owned sources remain unchanged. The ordinary build now regenerates and checks recap pages. See [the import guide](docs/recaps/README.md) and its route/media manifests.
+
+Fresh checks after the final implementation change: complete `scripts/build.rb` with source validation, existing seventeen-session schedule reconciliation, and twenty-page recap checks; `scripts/verify-publish.cjs` across all twenty-eight pages at 320/390/768/1440, plus saved schedule choices/calendar and no-JavaScript content; JavaScript syntax and `git diff --check`. Desktop hub/story/session and mobile hub/story screenshots inspected. The playlist was opened in YouTube and showed the matching event title and nineteen recordings. The broader animation suite `verify.cjs` was stopped after its 320px pass; its full run is not claimed.
+
+Preview: http://127.0.0.1:8897/recaps/october-17-2026/ (loopback server; built files in `/tmp/ccfest-recap-preview-site`). All recap pages are noindex/nofollow. The Mac build used a temporary Ruby 3.4 compatibility Gemfile, documented in the guide; repository dependency files were not changed.
+
+Remaining: human listening to selected quote clips, image reuse/consent review (especially names/handles in the shared-collage image), complete supporting-resource destination checks, cross-browser/accessibility review and final editorial approval. No commit, push, deploy, DNS, live-site changes or hosted CMS saves. Next: review this preview, then reconcile it with current main and explicitly authorize publication when ready. Session-wrap skill was unavailable; this entry and the import guide provide the handoff.
+
 ## Latest task — CMS improvements published and activated
 
 Saber approved “Push and activate” and completed the owner-only Pages Source change. The API confirms `build_type: workflow`, custom domain `ccfest.rocks`, HTTPS enforced and status built. The implementation is published on `main` as `95e7910`; [Checked Pages publication run 37575337520](https://github.com/saberkhan372/ccfest-redesign/actions/runs/37575337520) passed both build and deploy. The temporary activation workflow is removed. The old branch-based publisher no longer bypasses the checks.
