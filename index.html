@@ -17,6 +17,21 @@ copy_key: home
         <p class="home-hero-sub anim-hero-sub">{% include editorial.html text=copy.home_hero.body %}</p>
       </section>
 
+      <!-- ── Project banner: _data/home.yml → project_banner. An empty project link removes it. ── -->
+{% assign banner = copy.project_banner %}{% assign banner_url = banner.url | default: "" | strip %}{% assign banner_form = banner.form_url | default: "" | strip %}{% if banner_url != "" %}      <section class="project-banner" aria-labelledby="project-banner-title">
+        <div class="page-width project-banner-inner">
+          <div class="project-banner-copy">
+            <p class="eyebrow">{{ banner.eyebrow | escape }}</p>
+            <h2 id="project-banner-title">{{ banner.heading | escape }}</h2>
+            <p>{% include editorial.html text=banner.body %}</p>
+          </div>
+          <div class="project-banner-actions">
+            <a class="button button-solid" href="{{ banner_url | escape }}" target="_blank" rel="noopener">{{ banner.link_label | default: "Learn more" | escape }} ↗</a>
+{% if banner_form != "" %}            <a class="button project-banner-form" href="{{ banner_form | escape }}" target="_blank" rel="noopener">{{ banner.form_label | default: "Interest form" | escape }} ↗</a>
+{% endif %}          </div>
+        </div>
+      </section>
+{% endif %}
       <!-- Shristi’s interactive, from her pull request (saberkhan372/ccfest-redesign#1).
            Her markup is kept as she wrote it; host additions are the section label,
            the initial data-mode, tab roles, and aria-hidden on the artwork. -->

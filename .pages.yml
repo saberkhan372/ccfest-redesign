@@ -594,6 +594,43 @@ content:
       required: false
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: A free and friendly gathering for creative coding — workshops, talks, and community.'
+  - name: project_banner
+    label: Project banner
+    type: object
+    description: The band under the homepage hero. Leave the project link empty to remove it.
+    fields:
+    - name: eyebrow
+      label: Small line above the heading
+      type: string
+      required: false
+    - name: heading
+      label: Heading
+      type: string
+      required: false
+    - name: body
+      label: Body
+      type: text
+      required: false
+      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…).'
+    - name: link_label
+      label: Project link text
+      type: string
+      required: false
+      description: The arrow is added for you.
+    - name: url
+      label: Project link
+      type: string
+      required: false
+      description: A full https:// link; it opens in a new tab. Empty removes the banner.
+    - name: form_label
+      label: Form link text
+      type: string
+      required: false
+    - name: form_url
+      label: Form link
+      type: string
+      required: false
+      description: A full https:// link to the interest form. Empty hides that button.
   - name: upcoming
     label: Upcoming
     type: object

@@ -107,3 +107,12 @@ Other ongoing work is preserved: Claude's schedule posters (PNG/tagged PDF/HTML)
 ## Next task
 
 Reload Pages CMS on main and complete the hosted-CMS checklist on a test branch, recording the actual save, image-upload and stale-tab behavior. Publishing is active through the checked Actions workflow; ordinary valid CMS saves now pass the automatic checks before deploying. Existing cross-browser, assistive-technology, calendar-app and physical-printing limits remain documented above.
+
+## December 11, 2026 — APCSP5JS listing and homepage banner
+
+Host-side change, branch `apcsp5js-listing` (worktree `.claude/worktrees/apcsp5js`, based on origin/main `3a4d9b4`).
+- Events → Upcoming: new `apcsp5js` card in `_data/camps.yml` linking to https://saberkhan372.github.io/APCSP5JS/ (new tab). Facts: For AP CS Principles teachers · Pilot: spring dry run & summer workshop · Cost: Free (Saber confirmed all his workshops are free) · Licence CC BY 4.0.
+- Homepage: new `project-banner` band directly under the hero (`index.html`, styles in `redesign.css` §upcoming band), driven by `_data/home.yml → project_banner` and declared in `.pages.yml`, so Pages CMS can edit it. Two buttons: the project site and the Google Form interest list. Clearing `url` removes the band; clearing `form_url` hides the form button.
+- Copy is taken from the APCSP5JS site itself; it gives no pilot dates, so none are shown.
+
+VERIFIED: CI build steps by hand (test-content, validate, prepare, recaps, typography, Jekyll, rendered/recap checks); no horizontal scroll at 320/390/768/1440 on the homepage; card link opens the project in a new tab. Designer's eye still needed: the banner is a host design, not from Figma, and it sits between the hero's half-circle and Shristi's stage.

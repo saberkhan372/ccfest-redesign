@@ -28,3 +28,19 @@ camps:
     value: November–December 2026
   - label: Cost
     value: Free
+- id: apcsp5js
+  name: 'APCSP5JS: Teaching AP CSP through p5.js'
+  eyebrow: Educator project · Open curriculum
+  description: Unit maps, curriculum mapping, research and runnable sketches for teaching AP Computer Science Principles
+    with creative coding, for 2026–27 and the 2027–28 redesign. We're piloting it with teachers.
+  url: https://saberkhan372.github.io/APCSP5JS/
+  link_text: Explore the project
+  facts:
+  - label: For
+    value: AP CS Principles teachers
+  - label: Pilot
+    value: Spring dry run & summer workshop
+  - label: Cost
+    value: Free
+  - label: Licence
+    value: CC BY 4.0

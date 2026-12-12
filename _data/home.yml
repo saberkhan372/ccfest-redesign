@@ -7,6 +7,15 @@ welcome_list:
 - Everyone who would like to learn more about creative code and our community
 home_hero:
   body: A free and friendly gathering for creative coding — workshops, talks, and community.
+project_banner:
+  eyebrow: New · Free · For AP CSP teachers
+  heading: Teaching AP CSP through p5.js
+  body: APCSP5JS is an open curriculum — unit maps, research and runnable sketches — for teaching AP Computer
+    Science Principles with creative coding. We're piloting it with teachers in a spring dry run and a summer workshop.
+  link_label: Explore APCSP5JS
+  url: https://saberkhan372.github.io/APCSP5JS/
+  form_label: Join the interest list
+  form_url: https://docs.google.com/forms/d/e/1FAIpQLSecv_chEonlIIum0_GnBBoreEfCMEK1VbZuI6q72Nch3iZKlQ/viewform
 upcoming:
   body: Part of [Processing Community Day 2026](https://day.processing.org/).
   link_label: Read the recap & watch recordings →
