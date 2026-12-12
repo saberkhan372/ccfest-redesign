@@ -1266,6 +1266,12 @@ content:
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: A free CC Fest educator camp: teach AP Computer Science A through Processing, with animation,
         intera'
+  - name: workshop_url
+    label: Workshop site link
+    type: string
+    required: false
+    description: The camp's own page with recordings, recaps, slides and files. Used by the main button; empty falls
+      back to the interest form.
   - name: interest_url
     label: Interest url
     type: string
@@ -1367,6 +1373,11 @@ content:
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: Four sessions from sketch to AP task, moving from Processing’s immediate feedback to the
         standard Ja'
+    - name: link_label
+      label: Workshop site button text
+      type: string
+      required: false
+      description: Shown under the sessions when the workshop site link is set.
   - name: outcomes
     label: Outcomes
     type: object
@@ -1492,6 +1503,16 @@ content:
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: `setup()`, `draw()`, variables, methods, scope, and what Processing supplies behind the
         scenes.'
+    - name: date
+      label: Date
+      type: string
+      required: false
+      description: e.g. Sunday, November 8
+    - name: url
+      label: Session page link
+      type: string
+      required: false
+      description: A full https:// link; it opens in a new tab.
     - name: optional
       label: Optional
       type: boolean

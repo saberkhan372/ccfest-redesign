@@ -116,3 +116,13 @@ Host-side change, branch `apcsp5js-listing` (worktree `.claude/worktrees/apcsp5j
 - Copy is taken from the APCSP5JS site itself; it gives no pilot dates, so none are shown.
 
 VERIFIED: CI build steps by hand (test-content, validate, prepare, recaps, typography, Jekyll, rendered/recap checks); no horizontal scroll at 320/390/768/1440 on the homepage; card link opens the project in a new tab. Designer's eye still needed: the banner is a host design, not from Figma, and it sits between the hero's half-circle and Shristi's stage.
+
+## December 11, 2026 — Visible Java page brought up to date
+
+Host-side change, branch `visible-java-update` (worktree `.claude/worktrees/vj`, based on origin/main `f4d96e2`). Source: the camp's own site (saberkhan372.github.io/visible-java) and repo.
+- `/events/visible-java/` no longer reads as a proposal. The five real sessions (Nov 8, 15, 22, Dec 6, Dec 13; Sundays 7–9 a.m. PT / 10 a.m.–noon ET; none on Nov 29) replace the "proposed arc", each with its date, topic, guest and a link to its session page. The main button and a new button under the sessions go to the workshop page (recordings, recaps, slides, files). Logistics, FAQ ("Can I still take part?", materials/GitHub) and the interest section are updated; the interest form link is unchanged.
+- New CMS fields, declared in `.pages.yml`: `workshop_url`, `arc.link_label`, and `date`/`url` on each `workshop_arc` entry. Markup in `events/visible-java/index.html`; three small rules in `redesign.css` next to `.camp-steps`.
+- Events card (`_data/camps.yml`): five sessions, Sundays 7–9 a.m. PT, Nov 8–Dec 13, 2026; link text "Sessions & recordings".
+- Copy is written to stay true after Session 5 (December 13), with no "this Sunday" wording. Session 2's guest was not named (the camp site says that guest will be rescheduled).
+
+Next, after December 13: decide whether Visible Java moves from Events → Upcoming to Past, and whether the site-wide announcement bar (still "Visible Java … November–December 2026") should change.

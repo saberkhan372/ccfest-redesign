@@ -1,7 +1,8 @@
 meta:
   title: 'Visible Java: Processing for AP CS A — CC Fest'
-  description: 'A free CC Fest educator camp: teach AP Computer Science A through Processing, with animation, interaction,
-    visual models, and student-made projects.'
+  description: 'A free CC Fest educator camp: five Sunday sessions, November 8–December 13, 2026, on teaching AP Computer
+    Science A through Processing. Recordings, recaps, slides and files for every session.'
+workshop_url: https://saberkhan372.github.io/visible-java/workshop.html
 interest_url: https://docs.google.com/forms/d/e/1FAIpQLSejHAD2X6rUvnoSzIv8aSlFvJc0BZT46u7sIsKbSqt2xQBo_Q/viewform
 faq:
 - question: Is Processing the same as p5.js?
@@ -16,14 +17,18 @@ faq:
 - question: Is this an official College Board workshop?
   answer: No. This is an independent CC Fest educator camp designed to complement AP CSA teaching, not an official
     College Board professional development event.
-- question: Are the dates final?
-  answer: Not yet. The interest form will help choose a schedule that works for the first cohort.
+- question: Can I still take part?
+  answer: Yes. Every session is recorded, and the [workshop site](https://saberkhan372.github.io/visible-java/workshop.html)
+    has its recap, slides and files, plus an *On your own* route you can follow at your own pace.
+- question: Is there a course or materials repository?
+  answer: Yes. The projects, labs and session files live on the [Visible Java site](https://saberkhan372.github.io/visible-java/),
+    with the source on [GitHub](https://github.com/saberkhan372/visible-java).
 page:
   eyebrow: '[Events](../) / {camp_eyebrow}'
   heading: Visible Java
   summary: Processing for AP CS A. {camp_description}
-  link_label: Join the interest list ↗
-  link_label_2: See the workshop arc
+  link_label: Sessions, recordings & files ↗
+  link_label_2: See the five sessions
 concept:
   eyebrow: The concept
   heading: Teach the Java students can see.
@@ -33,23 +38,24 @@ concept:
   heading_2: Who this is for
   body_2: // Java that moves
 arc:
-  heading: Proposed workshop arc
-  body: Four sessions from sketch to AP task, moving from Processing’s immediate feedback to the standard Java forms
-    students need.
+  heading: Five Sundays, November 8–December 13, 2026
+  body: Each session runs 7–9 a.m. PT / 10 a.m.–noon ET on Zoom, with a check-in, a concept, guided practice and a
+    guest. No meeting on November 29 (Thanksgiving).
+  link_label: Recordings, recaps, slides & files ↗
 outcomes:
   heading: What you will leave with
   body: Tools you can teach with immediately.
   heading_6: Sample classroom directions
 logistics:
   heading: Format and logistics
-  body: A practical pilot, shaped with the first cohort.
+  body: Free. Online. For educators.
 faq_copy:
   heading: Frequently asked questions
 interest:
-  eyebrow: Join the pilot
-  heading: Interested? Help shape the first camp.
-  body: Share a little about your teaching context, experience, and availability. This is an interest list, not
-    a binding registration.
+  eyebrow: Stay in touch
+  heading: Want to hear what comes next for Visible Java?
+  body: Share a little about your teaching context, experience, and availability, and we’ll keep you posted. This
+    is an interest list, not registration.
   link_label: Open the interest form ↗
   body_2: Questions? Email [{contact_email}](mailto:{contact_email}?subject=Visible%20Java).
 classroom_directions:
@@ -69,34 +75,44 @@ learning_outcomes:
 - title: A clearer bridge to Java
   description: A practical way to connect visual experimentation with precise AP CSA vocabulary and expectations.
 workshop_arc:
-- title: From sketch to Java
-  description: '`setup()`, `draw()`, variables, methods, scope, and what Processing supplies behind the scenes.'
+- title: Make state visible
+  date: Sunday, November 8
+  url: https://saberkhan372.github.io/visible-java/session-1.html
+  description: '`setup()` and `draw()`, integer division, and a pumpkin stamp. Guest: Art Simon.'
   optional: false
-- title: Logic you can see
-  description: Conditionals, loops, state, input, debugging, and animations students can pause and trace.
+- title: Make decisions visible
+  date: Sunday, November 15
+  url: https://saberkhan372.github.io/visible-java/session-2.html
+  description: The `draw()` loop, a first `if`, and a traffic light.
   optional: false
-- title: Objects become worlds
-  description: Classes, constructors, arrays, `ArrayList`, and collections of visual objects that interact.
+- title: Make objects visible
+  date: Sunday, November 22
+  url: https://saberkhan372.github.io/visible-java/session-3.html
+  description: 'The traffic light as objects, and confetti as a class. Guest: Joshua Davis.'
   optional: false
-- title: From creative project to AP task
-  description: Translate Processing work into standard Java, AP-style methods, testing, and written reasoning.
+- title: Make learning transferable
+  date: Sunday, December 6
+  url: https://saberkhan372.github.io/visible-java/session-4.html
+  description: 'Confetti in an `ArrayList`, and temperatures from a text file with Joshua Hans. Guest: Chris Coleman.'
   optional: false
-- title: Optional studio
-  description: Adapt one project for your own classroom, get feedback, and share it with the group.
-  optional: true
+- title: What we carry forward
+  date: Sunday, December 13
+  url: https://saberkhan372.github.io/visible-java/session-5.html
+  description: 'A showcase and reflection: CC Fest, community, and next steps. Guest: Charlie Meyer from Pickcode.'
+  optional: false
 logistics_facts:
 - label: Format
-  value: Four live online workshops + optional studio
-- label: Session length
-  value: 90–120 minutes
+  value: Five live sessions on Zoom, each with an *On your own* route
+- label: When
+  value: Sundays, 7–9 a.m. PT / 10 a.m.–noon ET
+- label: Dates
+  value: November 8–December 13, 2026 (no meeting November 29)
 - label: Cost
   value: Free
 - label: Prerequisites
   value: Java comfort helps; no Processing experience required
 - label: Technology
   value: A laptop or desktop that can run Processing and Java
-- label: Dates
-  value: Selected from interest-list availability
 audience:
 - Current and future AP Computer Science A teachers
 - Creative coding educators moving from p5.js to Java

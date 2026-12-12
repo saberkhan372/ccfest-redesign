@@ -457,6 +457,10 @@ body:has(> .event-banner:not([hidden])) .site-footer { padding-bottom: 5.5rem; }
 .camp-steps h3 { margin: 0 0 .5rem; font-size: 18px; font-weight: 600; line-height: 1.25; }
 .camp-steps p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .camp-steps code { font-family: 'Overpass Mono', monospace; font-size: .9em; }
+.camp-steps .camp-step-date { margin: -.25rem 0 .5rem; color: var(--ink); font-size: 14px; font-weight: 500; }  /* host-side: dated sessions */
+.camp-steps h3 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.camp-steps h3 a:hover { color: var(--accent); }
+.camp-arc-link { margin: 2rem 0 0; }
 .camp-subhead { margin: 3rem 0 1.25rem; font-size: clamp(1.4rem,3vw,26px); font-weight: 600; }
 .camp-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); border-top: 1px solid var(--line); }
 .camp-facts > div { padding: 1.1rem 1.5rem 1.1rem 0; border-bottom: 1px solid var(--line); }

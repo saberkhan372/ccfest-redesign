@@ -16,16 +16,16 @@ camps:
   name: 'Visible Java: Processing for AP CS A'
   eyebrow: Educator camp · Online · Free
   description: A hands-on camp for educators who want to teach AP Computer Science A through animation, interaction,
-    visual models, and student-made projects.
+    visual models, and student-made projects. Every session is recorded, with a recap, slides and files.
   url: visible-java/
-  link_text: Details & interest list
+  link_text: Sessions & recordings
   facts:
   - label: Format
-    value: Four live online sessions
-  - label: Length
-    value: 90–120 minutes each
-  - label: Timing
-    value: November–December 2026
+    value: Five live online sessions
+  - label: When
+    value: Sundays, 7–9 a.m. PT
+  - label: Dates
+    value: Nov 8–Dec 13, 2026
   - label: Cost
     value: Free
 - id: apcsp5js
