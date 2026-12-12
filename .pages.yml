@@ -448,6 +448,10 @@ content:
       label: Link text
       type: string
       description: The arrow is added for you.
+    - name: past
+      label: Finished
+      type: boolean
+      description: On moves the card from Upcoming to Past events & recordings on the Events page.
     - name: facts
       label: Facts
       type: object

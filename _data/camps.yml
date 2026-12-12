@@ -19,6 +19,7 @@ camps:
     visual models, and student-made projects. Every session is recorded, with a recap, slides and files.
   url: visible-java/
   link_text: Sessions & recordings
+  past: true
   facts:
   - label: Format
     value: Five live online sessions

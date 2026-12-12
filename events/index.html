@@ -25,13 +25,14 @@ copy_key: events_page
           </div>
 
           <ul class="event-list">
-{% for camp in site.data.camps.camps %}            {% include event-card.html camp=camp %}
-{% endfor %}          </ul>
+{% for camp in site.data.camps.camps %}{% unless camp.past %}            {% include event-card.html camp=camp %}
+{% endunless %}{% endfor %}          </ul>
         </div>
       </section>
 
       <section class="section page-width" id="past-events" aria-labelledby="past-events-title"><div class="section-heading"><p>02</p><div><h2 id="past-events-title">Past events & recordings</h2><p>Return to the ideas, projects and conversations.</p></div></div><ul class="event-list">
-            <li class="event-card event-card-orange">
+{% for camp in site.data.camps.camps %}{% if camp.past %}            {% include event-card.html camp=camp %}
+{% endif %}{% endfor %}            <li class="event-card event-card-orange">
               <div>
                 <p class="eyebrow">10th anniversary · {{ event.format | escape }} · {{ event.cost | escape }}</p>
                 <h3>{{ event.name | escape }}</h3>

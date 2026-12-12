@@ -126,3 +126,10 @@ Host-side change, branch `visible-java-update` (worktree `.claude/worktrees/vj`,
 - Copy is written to stay true after Session 5 (December 13), with no "this Sunday" wording. Session 2's guest was not named (the camp site says that guest will be rescheduled).
 
 Next, after December 13: decide whether Visible Java moves from Events → Upcoming to Past, and whether the site-wide announcement bar (still "Visible Java … November–December 2026") should change.
+
+## December 14, 2026 — Visible Java moved to Past; announcement bar retired
+
+Prepared December 11 at Saber's request ("Yes, after Dec 13"), published by the scheduled task `ccfest-after-dec13-visible-java` after Session 5 (December 13).
+- New `past` flag on each `_data/camps.yml` card (CMS: "Finished"). `events/index.html` lists unfinished cards under Upcoming and finished ones at the top of Past events & recordings. Visible Java now has `past: true`; its page and permanent `visible-java` ID are unchanged.
+- `_data/site.yml → announcement` is emptied, so the site-wide strip is gone. To announce something new, fill the four fields again.
+- README's route table no longer names Visible Java as upcoming.
