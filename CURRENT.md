@@ -1,6 +1,13 @@
 # Current state — December 15, 2026
 
-## December 15, 2026 — Winter update to match the mailing (branch `winter-2026-update`; Saber approved publishing to `main`)
+## December 15, 2026 — Batch 2 (Saber approved publishing to `main`)
+
+- `/events/visible-java/` is now a projects page, not a camp pitch: Borrow a project, then the five sessions and recap, the idea, the next-round interest list, and the FAQ. Removed the "What you will leave with", "Sample classroom directions" and "Format and logistics" sections and their CMS fields. New fields: `projects_url`, `recap_url`, `projects`, `project_list`, `arc.recap_label`. Copy comes from the camp site and Saber's email.
+- The interest link goes to the camp site's interest page (same Google Form; the bare form still describes the camp as being explored).
+- Mailing list page names Learning Machines, APCSP5JS and the student exhibition.
+- `registration-garden.yml` no longer runs on a schedule. The Mac's `rocks.ccfest.sync` job is separate, still loaded, and does nothing since October 17.
+
+## December 15, 2026 — Winter update to match the mailing (published as `c8469e5`)
 
 Brings the site in line with Saber's winter 2026 email. Builds on the unpublished `after-dec13-visible-java` commit (its scheduled publish never ran).
 - Announcement bar: spring 2027 CC Fest, linking to the mailing list. Homepage: "30+ events · 2016–2026" and a 2026 badge.
@@ -10,7 +17,7 @@ Brings the site in line with Saber's winter 2026 email. Builds on the unpublishe
 - `/ccfest-camp/` redirects to the Learning Machines card; its tools site links there and got a 404.
 - Saber's 1:1 booking link is for the email list only. Do not put it on the site.
 
-Not done: the homepage "Coming up in 2027" section, the Visible Java page rewrite, mailing-list page copy, and disabling the registration-garden workflow (failing since October 21). After January 30: remove the December 26 note and the "Next" facts (Events card and Office Hours page).
+Not done: the homepage "Coming up in 2027" section (needs Francisca). After January 30: remove the December 26 note and the "Next" facts (Events card and Office Hours page).
 
 ## October 29, 2026 — Office Hours page
 

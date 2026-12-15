@@ -1,79 +1,44 @@
 meta:
   title: 'Visible Java: Processing for AP CS A — CC Fest'
-  description: 'A free CC Fest educator camp: five Sunday sessions, November 8–December 13, 2026, on teaching AP Computer
-    Science A through Processing. Recordings, recaps, slides and files for every session.'
+  description: 'Four free Processing projects for teaching AP Computer Science A, with starter code and teaching notes, plus
+    recordings and recaps from the fall 2026 CC Fest camp for teachers.'
+projects_url: https://saberkhan372.github.io/visible-java/projects.html
+recap_url: https://saberkhan372.github.io/visible-java/workshop-recap.html
 workshop_url: https://saberkhan372.github.io/visible-java/workshop.html
-interest_url: https://docs.google.com/forms/d/e/1FAIpQLSejHAD2X6rUvnoSzIv8aSlFvJc0BZT46u7sIsKbSqt2xQBo_Q/viewform
-faq:
-- question: Is Processing the same as p5.js?
-  answer: No. They share a creative coding philosophy and similar drawing APIs, but Processing uses Java while p5.js
-    uses JavaScript. This camp focuses on Java because the goal is a direct bridge to AP Computer Science A.
-- question: How does this align with AP Computer Science A?
-  answer: We use Processing to make variables, control flow, classes, arrays, and algorithms visible, then explicitly
-    translate projects into standard Java methods, classes, tests, and AP-style written reasoning.
-- question: Do I need prior Processing experience?
-  answer: No. Basic Java familiarity is useful, but the first session starts with Processing’s sketch structure
-    and explains what it provides behind the scenes.
-- question: Is this an official College Board workshop?
-  answer: No. This is an independent CC Fest educator camp designed to complement AP CSA teaching, not an official
-    College Board professional development event.
-- question: Can I still take part?
-  answer: Yes. Every session is recorded, and the [workshop site](https://saberkhan372.github.io/visible-java/workshop.html)
-    has its recap, slides and files, plus an *On your own* route you can follow at your own pace.
-- question: Is there a course or materials repository?
-  answer: Yes. The projects, labs and session files live on the [Visible Java site](https://saberkhan372.github.io/visible-java/),
-    with the source on [GitHub](https://github.com/saberkhan372/visible-java).
+interest_url: https://saberkhan372.github.io/visible-java/camp.html#interest
 page:
   eyebrow: '[Events](../) / {camp_eyebrow}'
   heading: Visible Java
   summary: Processing for AP CS A. {camp_description}
-  link_label: Sessions, recordings & files ↗
-  link_label_2: See the five sessions
-concept:
-  eyebrow: The concept
-  heading: Teach the Java students can see.
-  body: Processing keeps Java’s core ideas intact while making every variable, loop, condition, and object produce
-    visible behavior. That gives students a concrete way to reason about code before translating their work into
-    standard AP-style Java.
-  heading_2: Who this is for
-  body_2: // Java that moves
+  link_label: Borrow a project ↗
+  link_label_2: Read the workshop recap ↗
+projects:
+  heading: Borrow a project
+  body: Four separate projects, all free to use. Each has starter code, teaching notes, and a browser version, so nothing
+    needs to be installed.
+  link_label: See all four projects ↗
+project_list:
+- title: Pumpkin and stamp scenes
+  url: https://saberkhan372.github.io/visible-java/pumpkins.html
+  description: Unscramble drawing code until it makes a pumpkin, then stamp a whole scene. Leads to methods with parameters
+    and integer division.
+- title: Traffic lights
+  url: https://saberkhan372.github.io/visible-java/traffic-lights.html
+  description: Make every light clickable and make a car obey it. Leads to conditions, state, and a first class.
+- title: Confetti
+  url: https://saberkhan372.github.io/visible-java/confetti.html
+  description: Turn one falling piece into a class, then make a crowd of them. Leads to constructors, arrays, and `ArrayList`.
+- title: Temperature pictures
+  url: https://saberkhan372.github.io/visible-java/temperatures.html
+  description: Read a year of daily temperatures from a file and draw one colored square per day. Leads to files, parsing,
+    and data classes.
 arc:
-  heading: Five Sundays, November 8–December 13, 2026
-  body: Each session runs 7–9 a.m. PT / 10 a.m.–noon ET on Zoom, with a check-in, a concept, guided practice and a
-    guest. No meeting on November 29 (Thanksgiving).
-  link_label: Recordings, recaps, slides & files ↗
-outcomes:
-  heading: What you will leave with
-  body: Tools you can teach with immediately.
-  heading_6: Sample classroom directions
-logistics:
-  heading: Format and logistics
-  body: Free. Online. For educators.
-faq_copy:
-  heading: Frequently asked questions
-interest:
-  eyebrow: Stay in touch
-  heading: Want to hear what comes next for Visible Java?
-  body: Share a little about your teaching context, experience, and availability, and we’ll keep you posted. This
-    is an interest list, not registration.
-  link_label: Open the interest form ↗
-  body_2: Questions? Email [{contact_email}](mailto:{contact_email}?subject=Visible%20Java).
-classroom_directions:
-- title: One idea, three environments
-  description: Compare the same program as a Processing sketch, a plain Java class, and an AP-style method.
-- title: Port a finished sketch
-  description: Separate model from drawing code, then test the model in standard Java.
-- title: Translate API boundaries
-  description: Identify what Processing provides and what the student’s own Java is responsible for.
-learning_outcomes:
-- title: Runnable Processing sketches
-  description: Small, expressive programs that make Java concepts observable and debuggable.
-- title: AP-aligned translation activities
-  description: Prompts that move from a sketch into standard Java methods, classes, arrays, and reasoning.
-- title: Adaptable project prompts
-  description: Creative constraints flexible enough for different classrooms and student interests.
-- title: A clearer bridge to Java
-  description: A practical way to connect visual experimentation with precise AP CSA vocabulary and expectations.
+  heading: How the five Sundays went
+  body: 'Joshua Hans, a math and CS teacher in New York City, and Saber Khan led a small group of teachers and artists from
+    the US, the UK, Argentina, and India. Each project raised the question that led to the next: once every traffic light
+    needs its own variables, you have a real reason to learn about objects.'
+  recap_label: Read the workshop recap ↗
+  link_label: Recordings, slides & files ↗
 workshop_arc:
 - title: Make state visible
   date: Sunday, November 8
@@ -100,23 +65,46 @@ workshop_arc:
   url: https://saberkhan372.github.io/visible-java/session-5.html
   description: 'A showcase and reflection: CC Fest, community, and next steps. Guest: Charlie Meyer from Pickcode.'
   optional: false
-logistics_facts:
-- label: Format
-  value: Five live sessions on Zoom, each with an *On your own* route
-- label: When
-  value: Sundays, 7–9 a.m. PT / 10 a.m.–noon ET
-- label: Dates
-  value: November 8–December 13, 2026 (no meeting November 29)
-- label: Cost
-  value: Free
-- label: Prerequisites
-  value: Java comfort helps; no Processing experience required
-- label: Technology
-  value: A laptop or desktop that can run Processing and Java
+concept:
+  eyebrow: The idea
+  heading: Teach the Java students can see.
+  body: Processing keeps Java’s core ideas intact while making every variable, loop, condition, and object produce visible
+    behavior. That gives students a concrete way to reason about code before translating their work into standard AP-style
+    Java.
+  heading_2: Who it’s for
+  body_2: // Java that moves
 audience:
 - Current and future AP Computer Science A teachers
 - Creative coding educators moving from p5.js to Java
 - Teachers looking for visual ways to teach abstraction and objects
 - Anyone curious about connecting open-ended projects to AP CSA reasoning
-code_example: "float x = 60;\n\nvoid draw() {\n  background(12, 107, 99);\n  circle(x, height / 2, 48);\n  x = x\
-  \ + 2;\n}"
+code_example: "float x = 60;\n\nvoid draw() {\n  background(12, 107, 99);\n  circle(x, height / 2, 48);\n  x = x + 2;\n}"
+interest:
+  eyebrow: Next round
+  heading: Want to join the next one?
+  body: We plan to run Visible Java again, but haven’t set dates. Tell us what you teach and when you could take part. This
+    is an interest list, not registration.
+  link_label: Join the interest list ↗
+  body_2: Questions? Email [{organizer_name}](mailto:{contact_email}?subject=Visible%20Java).
+faq_copy:
+  heading: Frequently asked questions
+faq:
+- question: Do I need to install anything?
+  answer: No. Every project has a demo and a way to code in the browser. You can also use [Processing](https://processing.org/),
+    which is free.
+- question: Do I need prior Processing experience?
+  answer: No. Start with the pumpkin and stamp scenes, which work as a first Processing project.
+- question: How does this align with AP Computer Science A?
+  answer: The projects cover variables, methods, conditions, classes, and lists. [AP connections](https://saberkhan372.github.io/visible-java/ap-connections.html)
+    maps each one to the units and free-response questions it touches.
+- question: Is Processing the same as p5.js?
+  answer: No. They share a creative coding philosophy and similar drawing commands, but Processing uses Java while p5.js
+    uses JavaScript. Visible Java uses Processing because it leads straight to AP Computer Science A.
+- question: Can I still follow the camp?
+  answer: Yes. The fall 2026 camp has ended, but every session has a recording, a recap, slides and files on the [workshop
+    site](https://saberkhan372.github.io/visible-java/workshop.html), with an *On your own* route.
+- question: Is this an official College Board workshop?
+  answer: No. Visible Java is an independent CC Fest project for AP CSA teachers, not affiliated with or endorsed by the
+    College Board.
+- question: Where is the source?
+  answer: The [Visible Java site](https://saberkhan372.github.io/visible-java/) has everything, and the source is on [GitHub](https://github.com/saberkhan372/visible-java).

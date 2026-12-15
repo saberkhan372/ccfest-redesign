@@ -7,15 +7,15 @@ nav_current: events
 copy_key: visible_java
 ---
 {% assign copy = site.data.visible_java %}
-{% assign camp = site.data.camps.camps | where: "id", "visible-java" | first %}{% assign interest_url = copy.interest_url | escape %}{% assign workshop_url = copy.workshop_url | default: "" | strip | escape %}    <main id="main-content">
+{% assign camp = site.data.camps.camps | where: "id", "visible-java" | first %}{% assign interest_url = copy.interest_url | default: "" | strip | escape %}{% assign workshop_url = copy.workshop_url | default: "" | strip | escape %}{% assign projects_url = copy.projects_url | default: "" | strip | escape %}{% assign recap_url = copy.recap_url | default: "" | strip | escape %}    <main id="main-content">
       <section class="hero page-hero page-width" aria-labelledby="page-title">
         <p class="eyebrow">{% include editorial.html text=copy.page.eyebrow %}</p>
         <h1 id="page-title">{{ copy.page.heading | escape }}</h1>
         <p class="hero-summary">{% include editorial.html text=copy.page.summary %}</p>
         <div class="hero-actions">
-          <a class="button button-solid" href="{% if workshop_url != "" %}{{ workshop_url }}{% else %}{{ interest_url }}{% endif %}" target="_blank" rel="noopener">{{ copy.page.link_label | escape }}</a>
-          <a class="button" href="#arc">{{ copy.page.link_label_2 | escape }}</a>
-        </div>
+          <a class="button button-solid" href="{% if projects_url != "" %}{{ projects_url }}{% else %}#projects{% endif %}"{% if projects_url != "" %} target="_blank" rel="noopener"{% endif %}>{{ copy.page.link_label | escape }}</a>
+{% if recap_url != "" %}          <a class="button" href="{{ recap_url }}" target="_blank" rel="noopener">{{ copy.page.link_label_2 | escape }}</a>
+{% endif %}        </div>
       </section>
 
       <section class="event-facts" aria-label="Camp details">
@@ -25,6 +25,37 @@ copy_key: visible_java
             <strong>{{ fact.value | escape }}</strong>
           </div>
 {% endfor %}        </div>
+      </section>
+
+      <section class="section section-tinted" id="projects" aria-labelledby="projects-title">
+        <div class="page-width">
+          <div class="section-heading">
+            <p>01</p>
+            <div>
+              <h2 id="projects-title">{{ copy.projects.heading | escape }}</h2>
+              <p>{% include editorial.html text=copy.projects.body %}</p>
+            </div>
+          </div>
+          <ul class="camp-steps camp-steps-plain">{% for entry in copy.project_list %}{% assign entry_url = entry.url | default: "" | strip %}<li><h3>{% if entry_url != "" %}<a href="{{ entry_url | escape }}" target="_blank" rel="noopener">{{ entry.title | escape }} ↗</a>{% else %}{{ entry.title | escape }}{% endif %}</h3><p>{% include editorial.html text=entry.description %}</p></li>
+{% endfor %}</ul>
+{% if projects_url != "" %}          <p class="camp-arc-link"><a class="button button-solid" href="{{ projects_url }}" target="_blank" rel="noopener">{{ copy.projects.link_label | escape }}</a></p>
+{% endif %}        </div>
+      </section>
+
+      <section class="section page-width" id="arc" aria-labelledby="arc-title">
+        <div class="section-heading">
+          <p>02</p>
+          <div>
+            <h2 id="arc-title">{{ copy.arc.heading | escape }}</h2>
+            <p>{% include editorial.html text=copy.arc.body %}</p>
+          </div>
+        </div>
+        <ol class="camp-steps">{% for entry in copy.workshop_arc %}{% assign entry_url = entry.url | default: "" | strip %}<li{% if entry.optional %} class="camp-step-optional"{% endif %}>{% if entry.date %}<p class="camp-step-date">{{ entry.date | escape }}</p>{% endif %}<h3>{% if entry_url != "" %}<a href="{{ entry_url | escape }}" target="_blank" rel="noopener">{{ entry.title | escape }} ↗</a>{% else %}{{ entry.title | escape }}{% endif %}</h3><p>{% include editorial.html text=entry.description %}</p></li>
+{% endfor %}</ol>
+        <div class="hero-actions camp-arc-link">
+{% if recap_url != "" %}          <a class="button button-solid" href="{{ recap_url }}" target="_blank" rel="noopener">{{ copy.arc.recap_label | escape }}</a>
+{% endif %}{% if workshop_url != "" %}          <a class="button" href="{{ workshop_url }}" target="_blank" rel="noopener">{{ copy.arc.link_label | escape }}</a>
+{% endif %}        </div>
       </section>
 
       <section class="section section-tinted" id="concept" aria-labelledby="concept-title">
@@ -44,61 +75,6 @@ copy_key: visible_java
         </div>
       </section>
 
-      <section class="section page-width" id="arc" aria-labelledby="arc-title">
-        <div class="section-heading">
-          <p>01</p>
-          <div>
-            <h2 id="arc-title">{{ copy.arc.heading | escape }}</h2>
-            <p>{% include editorial.html text=copy.arc.body %}</p>
-          </div>
-        </div>
-        <ol class="camp-steps">{% for entry in copy.workshop_arc %}{% assign entry_url = entry.url | default: "" | strip %}<li{% if entry.optional %} class="camp-step-optional"{% endif %}>{% if entry.date %}<p class="camp-step-date">{{ entry.date | escape }}</p>{% endif %}<h3>{% if entry_url != "" %}<a href="{{ entry_url | escape }}" target="_blank" rel="noopener">{{ entry.title | escape }} ↗</a>{% else %}{{ entry.title | escape }}{% endif %}</h3><p>{% include editorial.html text=entry.description %}</p></li>
-{% endfor %}</ol>
-{% if workshop_url != "" and copy.arc.link_label %}        <p class="camp-arc-link"><a class="button button-solid" href="{{ workshop_url }}" target="_blank" rel="noopener">{{ copy.arc.link_label | escape }}</a></p>
-{% endif %}      </section>
-
-      <section class="section section-tinted" id="outcomes" aria-labelledby="outcomes-title">
-        <div class="page-width">
-          <div class="section-heading">
-            <p>02</p>
-            <div>
-              <h2 id="outcomes-title">{{ copy.outcomes.heading | escape }}</h2>
-              <p>{% include editorial.html text=copy.outcomes.body %}</p>
-            </div>
-          </div>
-          <ul class="camp-steps camp-steps-plain">{% for entry in copy.learning_outcomes %}<li><h3>{{ entry.title | escape }}</h3><p>{% include editorial.html text=entry.description %}</p></li>
-{% endfor %}</ul>
-          <h3 class="camp-subhead">{{ copy.outcomes.heading_6 | escape }}</h3>
-          <ul class="camp-steps camp-steps-plain">{% for entry in copy.classroom_directions %}<li><h3>{{ entry.title | escape }}</h3><p>{% include editorial.html text=entry.description %}</p></li>
-{% endfor %}</ul>
-        </div>
-      </section>
-
-      <section class="section page-width" id="logistics" aria-labelledby="logistics-title">
-        <div class="section-heading">
-          <p>03</p>
-          <div>
-            <h2 id="logistics-title">{{ copy.logistics.heading | escape }}</h2>
-            <p>{% include editorial.html text=copy.logistics.body %}</p>
-          </div>
-        </div>
-        <dl class="camp-facts">{% for fact in copy.logistics_facts %}<div><dt>{{ fact.label | escape }}</dt><dd>{% include editorial.html text=fact.value %}</dd></div>
-{% endfor %}</dl>
-      </section>
-
-      <section class="section section-tinted" id="faq" aria-labelledby="faq-title">
-        <div class="page-width">
-          <div class="section-heading">
-            <p>04</p>
-            <div>
-              <h2 id="faq-title">{{ copy.faq_copy.heading | escape }}</h2>
-            </div>
-          </div>
-          <div class="camp-faq">{% for entry in copy.faq %}<details><summary>{{ entry.question | escape }}</summary><p>{% include editorial.html text=entry.answer %}</p></details>
-{% endfor %}</div>
-        </div>
-      </section>
-
       <section class="section page-width" id="interest" aria-labelledby="interest-title">
         <div class="signup-panel">
           <div>
@@ -112,6 +88,19 @@ copy_key: visible_java
             </div>
             <p class="signup-note">{% include editorial.html text=copy.interest.body_2 %}</p>
           </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="faq" aria-labelledby="faq-title">
+        <div class="page-width">
+          <div class="section-heading">
+            <p>03</p>
+            <div>
+              <h2 id="faq-title">{{ copy.faq_copy.heading | escape }}</h2>
+            </div>
+          </div>
+          <div class="camp-faq">{% for entry in copy.faq %}<details><summary>{{ entry.question | escape }}</summary><p>{% include editorial.html text=entry.answer %}</p></details>
+{% endfor %}</div>
         </div>
       </section>
     </main>

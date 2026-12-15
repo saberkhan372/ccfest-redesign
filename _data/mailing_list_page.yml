@@ -3,7 +3,8 @@ meta:
   description: Join the CC Fest mailing list for event dates, workshops, educator camps, and community news.
 signup_list:
 - Virtual CC Fest dates, presenters, and registration
-- Workshops and free educator camps, like Visible Java
+- Free camps and classroom projects, like Visible Java, Learning Machines, and APCSP5JS
+- The student creative coding exhibition planned for May or June 2027
 - Monthly office hours to talk about creative coding projects, classes, and camps
 page:
   eyebrow: Stay in touch

@@ -1,11 +1,11 @@
 name: Update registration garden
-# Every three hours until the event day, counts Luma registrations per day (no names, emails or amounts) into
+# RETIRED December 2026: the October 17 event is over, so the three-hourly schedule is gone. It had failed on every run since
+# October 21. To reuse it for another event, restore `schedule: - cron: '23 */3 * * *'` and get the test below passing first.
+# When scheduled, counts Luma registrations per day (no names, emails or amounts) into
 # _data/registration_garden.json and, when a count changed, commits it and starts the checked Pages publication.
 # Needs the LUMA_API_KEY repository secret (a Luma Plus key for the calendar that owns the event); without it the run
 # does nothing. scripts/update-registration-garden.cjs stops changing anything after the event date.
 on:
-  schedule:
-    - cron: '23 */3 * * *'
   workflow_dispatch:
 
 permissions:

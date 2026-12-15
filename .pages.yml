@@ -1277,34 +1277,26 @@ content:
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: A free CC Fest educator camp: teach AP Computer Science A through Processing, with animation,
         intera'
+  - name: projects_url
+    label: Projects page link
+    type: string
+    required: false
+    description: Used by the main button and under the four projects.
+  - name: recap_url
+    label: Workshop recap link
+    type: string
+    required: false
   - name: workshop_url
     label: Workshop site link
     type: string
     required: false
-    description: The camp's own page with recordings, recaps, slides and files. Used by the main button; empty falls
-      back to the interest form.
+    description: The camp's own page with recordings, recaps, slides and files. Used under the
+      sessions.
   - name: interest_url
     label: Interest url
     type: string
     required: false
     description: 'Current: https://docs.google.com/forms/d/e/1FAIpQLSejHAD2X6rUvnoSzIv8aSlFvJc0BZT46u7sIsKbSqt2xQBo_Q/viewform'
-  - name: faq
-    label: Faq
-    type: object
-    list: true
-    fields:
-    - name: question
-      label: Question
-      type: string
-      required: true
-      description: 'Current: Is Processing the same as p5.js?'
-    - name: answer
-      label: Answer
-      type: text
-      required: true
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: No. They share a creative coding philosophy and similar drawing APIs, but Processing uses
-        Java while'
   - name: page
     label: Page
     type: object
@@ -1330,12 +1322,101 @@ content:
       label: Link label
       type: string
       required: false
-      description: 'Current: Join the interest list ↗'
+      description: 'Current: Borrow a project ↗'
     - name: link_label_2
       label: Link label 2
       type: string
       required: false
-      description: 'Current: See the workshop arc'
+      description: 'Current: Read the workshop recap ↗'
+  - name: projects
+    label: Projects section
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: body
+      label: Body
+      type: text
+      required: false
+    - name: link_label
+      label: Button text
+      type: string
+      required: false
+  - name: project_list
+    label: Projects
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: url
+      label: Project page link
+      type: string
+      required: false
+      description: 'A full https:// link; it opens in a new tab.'
+    - name: description
+      label: Description
+      type: text
+      required: true
+  - name: arc
+    label: Arc
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+      description: 'Current: How the five Sundays went'
+    - name: body
+      label: Body
+      type: text
+      required: false
+      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
+        values. Current: Four sessions from sketch to AP task, moving from Processing’s immediate feedback to the
+        standard Ja'
+    - name: recap_label
+      label: Recap button text
+      type: string
+      required: false
+    - name: link_label
+      label: Workshop site button text
+      type: string
+      required: false
+      description: Shown under the sessions when the workshop site link is set.
+  - name: workshop_arc
+    label: Workshop arc
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+      description: 'Current: From sketch to Java'
+    - name: description
+      label: Description
+      type: text
+      required: true
+      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
+        values. Current: `setup()`, `draw()`, variables, methods, scope, and what Processing supplies behind the
+        scenes.'
+    - name: date
+      label: Date
+      type: string
+      required: false
+      description: e.g. Sunday, November 8
+    - name: url
+      label: Session page link
+      type: string
+      required: false
+      description: A full https:// link; it opens in a new tab.
+    - name: optional
+      label: Optional
+      type: boolean
   - name: concept
     label: Concept
     type: object
@@ -1368,71 +1449,14 @@ content:
       required: false
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: // Java that moves'
-  - name: arc
-    label: Arc
-    type: object
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-      description: 'Current: Proposed workshop arc'
-    - name: body
-      label: Body
-      type: text
-      required: false
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: Four sessions from sketch to AP task, moving from Processing’s immediate feedback to the
-        standard Ja'
-    - name: link_label
-      label: Workshop site button text
-      type: string
-      required: false
-      description: Shown under the sessions when the workshop site link is set.
-  - name: outcomes
-    label: Outcomes
-    type: object
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-      description: 'Current: What you will leave with'
-    - name: body
-      label: Body
-      type: text
-      required: false
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: Tools you can teach with immediately.'
-    - name: heading_6
-      label: Heading 6
-      type: string
-      required: false
-      description: 'Current: Sample classroom directions'
-  - name: logistics
-    label: Logistics
-    type: object
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-      description: 'Current: Format and logistics'
-    - name: body
-      label: Body
-      type: text
-      required: false
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: A practical pilot, shaped with the first cohort.'
-  - name: faq_copy
-    label: Faq copy
-    type: object
-    fields:
-    - name: heading
-      label: Heading
-      type: string
-      required: true
-      description: 'Current: Frequently asked questions'
+  - name: audience
+    label: Audience
+    type: text
+    list: true
+  - name: code_example
+    label: Classroom sketch
+    type: text
+    description: Plain code. Shown as text; it is never executed.
   - name: interest
     label: Interest
     type: object
@@ -1441,12 +1465,12 @@ content:
       label: Eyebrow
       type: string
       required: false
-      description: 'Current: Join the pilot'
+      description: 'Current: Next round'
     - name: heading
       label: Heading
       type: string
       required: true
-      description: 'Current: Interested? Help shape the first camp.'
+      description: 'Current: Want to join the next one?'
     - name: body
       label: Body
       type: text
@@ -1458,99 +1482,39 @@ content:
       label: Link label
       type: string
       required: false
-      description: 'Current: Open the interest form ↗'
+      description: 'Current: Join the interest list ↗'
     - name: body_2
       label: Body 2
       type: text
       required: false
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
         values. Current: Questions? Email [{contact_email}](mailto:{contact_email}?subject=Visible%20Java).'
-  - name: classroom_directions
-    label: Classroom directions
+  - name: faq_copy
+    label: Faq copy
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+      description: 'Current: Frequently asked questions'
+  - name: faq
+    label: Faq
     type: object
     list: true
     fields:
-    - name: title
-      label: Title
+    - name: question
+      label: Question
       type: string
       required: true
-      description: 'Current: One idea, three environments'
-    - name: description
-      label: Description
+      description: 'Current: Is Processing the same as p5.js?'
+    - name: answer
+      label: Answer
       type: text
       required: true
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: Compare the same program as a Processing sketch, a plain Java class, and an AP-style method.'
-  - name: learning_outcomes
-    label: Learning outcomes
-    type: object
-    list: true
-    fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-      description: 'Current: Runnable Processing sketches'
-    - name: description
-      label: Description
-      type: text
-      required: true
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: Small, expressive programs that make Java concepts observable and debuggable.'
-  - name: workshop_arc
-    label: Workshop arc
-    type: object
-    list: true
-    fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-      description: 'Current: From sketch to Java'
-    - name: description
-      label: Description
-      type: text
-      required: true
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: `setup()`, `draw()`, variables, methods, scope, and what Processing supplies behind the
-        scenes.'
-    - name: date
-      label: Date
-      type: string
-      required: false
-      description: e.g. Sunday, November 8
-    - name: url
-      label: Session page link
-      type: string
-      required: false
-      description: A full https:// link; it opens in a new tab.
-    - name: optional
-      label: Optional
-      type: boolean
-  - name: logistics_facts
-    label: Logistics facts
-    type: object
-    list: true
-    fields:
-    - name: label
-      label: Label
-      type: string
-      required: false
-      description: 'Current: Format'
-    - name: value
-      label: Value
-      type: text
-      required: false
-      description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: Four live online workshops + optional studio'
-  - name: audience
-    label: Audience
-    type: text
-    list: true
-  - name: code_example
-    label: Classroom sketch
-    type: text
-    description: Plain code. Shown as text; it is never executed.
+        values. Current: No. They share a creative coding philosophy and similar drawing APIs, but Processing uses
+        Java while'
 - name: mailing_list_page
   label: Mailing list page copy
   type: file
