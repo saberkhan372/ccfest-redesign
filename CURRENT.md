@@ -1,5 +1,9 @@
 # Current state — December 15, 2026
 
+## December 15, 2026 — GoatCounter (Saber approved publishing to `main`)
+
+`analytics.js` counts visits to every page on ccfest.rocks at https://ccfest.goatcounter.com. Reasons and limits are in DECISIONS.md.
+
 ## December 15, 2026 — Batch 2 (Saber approved publishing to `main`)
 
 - `/events/visible-java/` is now a projects page, not a camp pitch: Borrow a project, then the five sessions and recap, the idea, the next-round interest list, and the FAQ. Removed the "What you will leave with", "Sample classroom directions" and "Format and logistics" sections and their CMS fields. New fields: `projects_url`, `recap_url`, `projects`, `project_list`, `arc.recap_label`. Copy comes from the camp site and Saber's email.

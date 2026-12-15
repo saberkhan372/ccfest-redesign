@@ -40,6 +40,7 @@ python3 -m http.server 8876 --bind 127.0.0.1
 | Reduced motion, p5 canvas lifecycle | `interaction.js` |
 | Floating "Upcoming" reminder | `_layouts/base.html`, `event-banner.js` |
 | Event schedule and "your time" column | `_data/schedule.yml`, `_includes/time-range.html`, `schedule.js` |
+| Visitor counts (GoatCounter) | `analytics.js`, loaded by `_layouts/base.html` and `history/index.html` |
 | Registration popup (Luma) | `registration.js`; setup in [docs/REGISTRATION.md](docs/REGISTRATION.md) |
 | Figma lettering | `design/figma-typography.json` + `scripts/sync-typography.cjs` |
 

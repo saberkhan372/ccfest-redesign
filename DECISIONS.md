@@ -131,3 +131,8 @@ Link known people throughout the October 17 archive using `_data/recap_people.js
 
 `/events/office-hours/` offers a Google Calendar template link and a static `.ics` file. Both encode the monthly rule (last Saturday, 9–11 a.m. `America/Los_Angeles`, with an embedded VTIMEZONE), so the time follows Pacific daylight saving in every viewer's zone. The Events card is an entry in `_data/camps.yml` ("Camps and programmes"), rendered by `_includes/event-card.html`, rather than markup typed into `events/index.html`, so the CMS controls the whole Upcoming list.
 **Rejected:** A subscribable feed (needs a host that updates it; the site is static). A hand-written card in the Events template (invisible to the CMS). Moving the page copy into a new CMS form (the calendar files can't follow a CMS edit, so editable copy would drift from them).
+
+## 2026-12-15 — GoatCounter for visitor counts
+
+Saber asked for GoatCounter on ccfest.rocks. The site code is `ccfest`, a separate site in the GoatCounter account that already holds `ccfesttools` and `learningmachines`; the dashboard (https://ccfest.goatcounter.com) needs his login. One file, `analytics.js`, is loaded by every page, so the code lives in one place and the standalone History page is covered. It counts only on the `ccfest.rocks` hostname. The counting script is pinned to v5 with an integrity hash.
+**Limits:** redirect pages (`/register/`, `/ccfest-camp/`, `/past-events/`) are not counted themselves, only the page they lead to. Clicks to outside links are not tracked. GoatCounter sets no cookies, and individual pageviews are not stored.
