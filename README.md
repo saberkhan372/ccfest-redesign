@@ -29,6 +29,7 @@ python3 -m http.server 8876 --bind 127.0.0.1
 | `/events/` | `events/index.html` — upcoming and past events, camps and programmes (`_data/camps.yml`) |
 | `/history/` | `history/index.html` — the CC Fest history: timeline, camps, posters and the past events archive (a standalone static page) |
 | `/past-events/` | `past-events/index.html` — redirects to `/history/` |
+| `/ccfest-camp/` | `ccfest-camp/index.html` — old camp address, redirects to Learning Machines on `/events/` |
 | `/mailing-list/` | `mailing-list/index.html` — how to join |
 | `/code-of-conduct/` | `code-of-conduct/index.html` — full code of conduct |
 

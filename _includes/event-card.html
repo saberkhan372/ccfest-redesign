@@ -1,10 +1,13 @@
-<li class="event-card">
+<li class="event-card" id="{{ include.camp.id | escape }}">
               <div>
                 <p class="eyebrow">{{ include.camp.eyebrow | escape }}</p>
                 <h3>{{ include.camp.name | escape }}</h3>
                 <p>{{ include.camp.description | escape }}</p>
-                {% assign camp_url = include.camp.url | default: "" | strip %}{% if camp_url contains "://" %}<a class="button button-solid" href="{{ camp_url | escape }}" target="_blank" rel="noopener">{{ include.camp.link_text | escape }} ↗</a>{% else %}<a class="button button-solid" href="{{ camp_url | escape }}">{{ include.camp.link_text | escape }} →</a>{% endif %}
-              </div>
+{% assign camp_url = include.camp.url | default: "" | strip %}{% assign camp_text = include.camp.link_text | default: "" | strip %}{% assign mail_subject = include.camp.email_subject | default: "" | strip %}{% assign mail_text = include.camp.email_text | default: "" | strip %}{% assign has_link = false %}{% if camp_url != "" and camp_text != "" %}{% assign has_link = true %}{% endif %}{% assign has_mail = false %}{% if mail_subject != "" and mail_text != "" %}{% assign has_mail = true %}{% endif %}{% comment %} A button needs both of its fields, so a half-filled CMS card never shows an empty one. {% endcomment %}{% if has_link or has_mail %}                <div class="hero-actions">
+{% if has_link %}                  {% if camp_url contains "://" %}<a class="button button-solid" href="{{ camp_url | escape }}" target="_blank" rel="noopener">{{ camp_text | escape }} ↗</a>{% else %}<a class="button button-solid" href="{{ camp_url | escape }}">{{ camp_text | escape }} →</a>{% endif %}
+{% endif %}{% if has_mail %}                  <a class="button{% unless has_link %} button-solid{% endunless %}" href="mailto:{{ site.data.site.email | escape }}?subject={{ mail_subject | uri_escape }}">{{ mail_text | escape }} →</a>
+{% endif %}                </div>
+{% endif %}              </div>
               <dl>
 {% for fact in include.camp.facts %}                <div><dt>{{ fact.label | escape }}</dt><dd>{{ fact.value | escape }}</dd></div>
 {% endfor %}              </dl>

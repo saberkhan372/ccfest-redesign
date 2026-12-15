@@ -1,4 +1,20 @@
 camps:
+- id: spring-2027
+  name: Virtual CC Fest, spring 2027
+  eyebrow: Next gathering · Online · Free
+  description: CC Fest will be back this spring, with more room for breaks and conversation, and we hope to host a panel
+    with students. Get in touch to lead a workshop, bring students, help host a room, or flag dates that don’t work for you.
+  url: ../mailing-list/
+  link_text: Get the date by email
+  email_text: Help shape it
+  email_subject: Spring CC Fest
+  facts:
+  - label: Date
+    value: To be announced
+  - label: Where
+    value: Online
+  - label: Cost
+    value: Free
 - id: office-hours
   name: CC Fest Office Hours
   eyebrow: Monthly · Online
@@ -8,10 +24,60 @@ camps:
   facts:
   - label: When
     value: Usually the last Saturday each month
+  - label: Next
+    value: January 30, 2027
   - label: Time
     value: 9–11 a.m. Pacific
   - label: Where
     value: Zoom
+- id: apcsp5js
+  name: 'APCSP5JS: Teaching AP CSP through p5.js'
+  eyebrow: Educator project · Open curriculum
+  description: Unit maps, curriculum mapping, research and runnable sketches for teaching AP Computer Science Principles
+    with creative coding, for 2026–27 and the 2027–28 redesign. We're piloting it with teachers.
+  url: https://saberkhan372.github.io/APCSP5JS/
+  link_text: Explore the project
+  facts:
+  - label: For
+    value: AP CS Principles teachers
+  - label: Pilot
+    value: Spring dry run & summer workshop
+  - label: Cost
+    value: Free
+  - label: Licence
+    value: CC BY 4.0
+- id: learning-machines
+  name: 'Learning Machines: Text, Images, Video'
+  eyebrow: Camp · Online · Free
+  description: A beginner camp on how generative AI makes text, images, and video, with a full pathway to take part without
+    using live AI directly. Another round is planned, so tell us what time of year works for you. Until then, all 25 browser
+    tools and the session materials are open to everyone.
+  url: https://saberkhan372.github.io/learning-machines-tools/
+  link_text: Explore the tools & materials
+  email_text: Tell us when works
+  email_subject: Learning Machines next round
+  facts:
+  - label: Next round
+    value: Dates to be announced
+  - label: For
+    value: Beginners, no coding needed
+  - label: Cost
+    value: Free
+- id: student-exhibition
+  name: Student creative coding exhibition
+  eyebrow: After the AP exams · Online
+  description: An online exhibition of student creative coding on the CC Fest site, curated by teachers rather than judged.
+    Non-AP and international classes are welcome too. We’re still shaping the details. If you’d like to curate, or have students
+    who might submit work, tell us what you teach and when your school year ends.
+  url: ''
+  link_text: ''
+  email_text: Curate or share student work
+  email_subject: Student exhibition
+  facts:
+  - label: When
+    value: May or June 2027
+  - label: Where
+    value: The CC Fest site
 - id: visible-java
   name: 'Visible Java: Processing for AP CS A'
   eyebrow: Educator camp · Online · Free
@@ -29,19 +95,3 @@ camps:
     value: Nov 8–Dec 13, 2026
   - label: Cost
     value: Free
-- id: apcsp5js
-  name: 'APCSP5JS: Teaching AP CSP through p5.js'
-  eyebrow: Educator project · Open curriculum
-  description: Unit maps, curriculum mapping, research and runnable sketches for teaching AP Computer Science Principles
-    with creative coding, for 2026–27 and the 2027–28 redesign. We're piloting it with teachers.
-  url: https://saberkhan372.github.io/APCSP5JS/
-  link_text: Explore the project
-  facts:
-  - label: For
-    value: AP CS Principles teachers
-  - label: Pilot
-    value: Spring dry run & summer workshop
-  - label: Cost
-    value: Free
-  - label: Licence
-    value: CC BY 4.0

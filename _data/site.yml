@@ -21,10 +21,10 @@ share_image_alt: "CC Fest lettering with a blue half-circle: a free and friendly
 # Announcement bar across the top of every page. Leave `url` empty to remove it.
 # `url` without "https://" is a page on this site, relative to the site root.
 announcement:
-  eyebrow: ""
-  text: ""
-  link_text: ""
-  url: ""
+  eyebrow: Next
+  text: "CC Fest returns online in spring 2027."
+  link_text: Get the date by email
+  url: mailing-list/
 
 # Keep both credits. The designers asked for them on every page.
 credits:

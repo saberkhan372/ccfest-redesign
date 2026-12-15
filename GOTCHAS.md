@@ -1,6 +1,8 @@
 # Project gotchas
 
-- **The Office Hours time lives in four places.** These are the `office-hours` card in `_data/camps.yml` (editable in Pages CMS), the facts and copy in `events/office-hours/index.html`, its `google_calendar_url` front matter, and `events/office-hours/ccfest-office-hours.ics`. A CMS edit changes only the card. Change the rest by hand, and keep the `.ics` lines CRLF (`.gitattributes` protects them) and at most 75 octets. Calendar copies people already saved never update.
+- **`history/` is ahead of its source.** The page was built in the separate local `ccfesthistory` folder, but the October 20 archive links and the December 15 winter update were made here in `history/index.html`. Copying a fresh build over from that folder would undo both. Port them back (including the 24 festivals / 6 camps its `scripts/check.mjs` expects) before rebuilding from there.
+
+- **The Office Hours time lives in four places.** These are the `office-hours` card in `_data/camps.yml` (editable in Pages CMS), the facts and copy in `events/office-hours/index.html`, its `google_calendar_url` front matter, and `events/office-hours/ccfest-office-hours.ics`. To skip a month: add an `EXDATE` to the `.ics` and raise its `SEQUENCE`, move the Google link’s start date past the skipped month, and update the note on the page and the “Next” fact on both the page and the card. A CMS edit changes only the card. Change the rest by hand, and keep the `.ics` lines CRLF (`.gitattributes` protects them) and at most 75 octets. Calendar copies people already saved never update.
 
 - Use the CC Fest preview on port 8876. The in-app browser retained another project at 8765 even after reload; fresh Chrome tests did not expose this. Verify the actual user-facing browser tab before delivering a preview. The precise cache mechanism was not diagnosed.
 

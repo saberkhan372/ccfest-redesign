@@ -448,6 +448,13 @@ content:
       label: Link text
       type: string
       description: The arrow is added for you.
+    - name: email_text
+      label: Email button text
+      type: string
+      description: Optional second button that starts an email to the contact address. Needs a subject too.
+    - name: email_subject
+      label: Email subject
+      type: string
     - name: past
       label: Finished
       type: boolean
@@ -680,7 +687,7 @@ content:
       type: text
       required: false
       description: 'Markdown: **bold**, *emphasis*, `code`, [label](https://…). Named tokens preserve shared contact/event
-        values. Current: 10 years · 2016–2025'
+        values. Current: 30+ events · 2016–2026'
     - name: body_2
       label: Body 2
       type: text

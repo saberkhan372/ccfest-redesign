@@ -1,4 +1,16 @@
-# Current state — October 7, 2026
+# Current state — December 15, 2026
+
+## December 15, 2026 — Winter update to match the mailing (branch `winter-2026-update`; Saber approved publishing to `main`)
+
+Brings the site in line with Saber's winter 2026 email. Builds on the unpublished `after-dec13-visible-java` commit (its scheduled publish never ran).
+- Announcement bar: spring 2027 CC Fest, linking to the mailing list. Homepage: "30+ events · 2016–2026" and a 2026 badge.
+- Events → Upcoming: spring 2027, Office Hours, APCSP5JS, Learning Machines, student exhibition. Visible Java is under Past (`past: true`). Cards take an optional email button (`email_text` + `email_subject`) and carry their ID as an anchor.
+- History: October 17 and Visible Java are past and counted (25 festivals, 7 camps). Registration totals still cover 23 festivals. Saber confirmed "30+ events".
+- Office Hours: no December 26 session (Saber, December 15). Next is January 30, 2027; `.ics` has an `EXDATE`, the Google link starts January 30.
+- `/ccfest-camp/` redirects to the Learning Machines card; its tools site links there and got a 404.
+- Saber's 1:1 booking link is for the email list only. Do not put it on the site.
+
+Not done: the homepage "Coming up in 2027" section, the Visible Java page rewrite, mailing-list page copy, and disabling the registration-garden workflow (failing since October 21). After January 30: remove the December 26 note and the "Next" facts (Events card and Office Hours page).
 
 ## October 29, 2026 — Office Hours page
 
@@ -126,10 +138,3 @@ Host-side change, branch `visible-java-update` (worktree `.claude/worktrees/vj`,
 - Copy is written to stay true after Session 5 (December 13), with no "this Sunday" wording. Session 2's guest was not named (the camp site says that guest will be rescheduled).
 
 Next, after December 13: decide whether Visible Java moves from Events → Upcoming to Past, and whether the site-wide announcement bar (still "Visible Java … November–December 2026") should change.
-
-## December 14, 2026 — Visible Java moved to Past; announcement bar retired
-
-Prepared December 11 at Saber's request ("Yes, after Dec 13"), published by the scheduled task `ccfest-after-dec13-visible-java` after Session 5 (December 13).
-- New `past` flag on each `_data/camps.yml` card (CMS: "Finished"). `events/index.html` lists unfinished cards under Upcoming and finished ones at the top of Past events & recordings. Visible Java now has `past: true`; its page and permanent `visible-java` ID are unchanged.
-- `_data/site.yml → announcement` is emptied, so the site-wide strip is gone. To announce something new, fill the four fields again.
-- README's route table no longer names Visible Java as upcoming.
